@@ -1,109 +1,175 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{margin:0}[hidden]{display:none!important}</style>
-<title>para's imo love</title>
-<meta name="claude:search" content="Flowers that bloom across the screen, then a bouquet and photos on a dark background.">
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year, love!</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* pink love-letter page */
-:root{--sky:#F163A8;--paper:#fffaf6;--ink:#4a1730;--rose:#c92f73;--light:#3a0a22;--hand:'Dancing Script',cursive;--body:'Quicksand',system-ui,sans-serif;color-scheme:light}
-body{background:radial-gradient(circle at 50% 0,#ffc4de 0,#F163A8 32rem) var(--sky);color:var(--light);font:500 17px/1.7 var(--body);min-height:100vh}
-main{position:relative;z-index:1;max-width:32rem;margin:0 auto;padding-block:3rem 4rem;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));text-align:center}
-h1{font:700 clamp(2.8rem,13vw,4.2rem)/1.15 var(--hand);margin:0;text-wrap:balance}
-h1+p{margin:.5rem 0 0}
-#garden{position:fixed;inset:0;width:100%;height:100%;z-index:20;transition:opacity 1.4s,filter 1.4s;cursor:pointer;background:#ffe6f0}
-#garden.gone{opacity:0;filter:blur(14px);pointer-events:none}
-.bouquet{display:block;width:min(100%,21rem);height:auto;margin:1.5rem auto 0;cursor:pointer;filter:drop-shadow(0 18px 24px #7a103f55);animation:sway 6s ease-in-out infinite;transform-origin:50% 90%}
-@keyframes sway{50%{transform:rotate(2.5deg)}}
-h2{font:700 2.1rem var(--hand);margin:3rem 0 0}
-.envelope{display:block;width:min(100%,19rem);margin:1rem auto 0;background:none;border:0;padding:0;cursor:pointer;filter:drop-shadow(0 14px 18px #7a103f55);animation:beat 2.4s ease-in-out infinite;border-radius:12px}
-.envelope:focus-visible{outline:3px solid #fff;outline-offset:6px}
-.envelope svg{display:block;width:100%;height:auto}
-@keyframes beat{50%{transform:scale(1.04)}}
-.letter{background:var(--paper);color:var(--ink);text-align:left;font:600 1.45rem/2.2rem var(--hand);padding:2.2rem 1.5rem;margin-top:1rem;border-radius:18px;border:2px solid #fff;outline:2px dashed #f7a8cc;outline-offset:-12px;box-shadow:0 20px 40px #7a103f44;animation:rise .8s ease}
-.letter p{margin:0 0 2.2rem;background:repeating-linear-gradient(#0000 0 2.15rem,#f7c3da 2.15rem 2.2rem)}
-.letter p:last-of-type{margin:0;text-align:right}
-@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
-.pics{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem 1rem;margin-top:1.5rem}
-figure{position:relative;margin:0;background:#fff;color:var(--ink);padding:.55rem .55rem .2rem;border-radius:4px;transform:rotate(-3deg);box-shadow:0 14px 28px #7a103f55}
-figure:nth-child(even){transform:rotate(3deg)}
-figure::before{content:"";position:absolute;top:-10px;left:50%;width:4.5rem;height:1.3rem;margin-left:-2.25rem;background:#ffd9eacc;transform:rotate(-4deg)}
-figure img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#ffe3ef}
-figcaption{font:700 1.2rem var(--hand)}
-h2:has(+.pics):not(:has(+.pics figure:not([hidden]))){display:none}
-.drift{position:fixed;top:-3rem;width:14px;height:18px;border-radius:80% 0 80% 0;background:#ffe0ee;opacity:.8;pointer-events:none;animation:drift linear infinite}
-@keyframes drift{to{transform:translate(60px,115vh) rotate(420deg)}}
-@media (prefers-reduced-motion:reduce){#garden,.drift{display:none}.bouquet,.envelope,.letter{animation:none}}
+:root{--wine:#5a0a12;--deep:#3d050b;--gold:#d9ad4e;--cream:#f8ead0;--ink:#3a1a14}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;font-family:'Libre Baskerville',serif;color:var(--cream);text-align:center;overflow-x:hidden;
+  background:radial-gradient(circle at 50% 40%,var(--wine),var(--deep))}
+h1,h2,.hand{font-family:Caveat,cursive}
+h1{font-size:clamp(2.6rem,9vw,5rem)}
+h2{font-size:clamp(2.2rem,7vw,3.5rem)}
+.page{display:none;min-height:100vh;padding:80px 20px 40px;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.page.on{display:flex;animation:in .7s}
+@keyframes in{from{opacity:0;transform:scale(.97)}}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+
+/* hanging gold ornaments and sparkles */
+.drop{position:fixed;top:0;width:2px;background:var(--gold);pointer-events:none;transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
+.drop::after{content:"";position:absolute;bottom:-18px;left:-10px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#a97a24)}
+@keyframes sway{from{rotate:-2deg}to{rotate:2deg}}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--gold);pointer-events:none;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{to{opacity:.1}}
+
+/* cover */
+#year{font-size:clamp(4rem,18vw,7rem);font-weight:700;color:var(--gold);display:flex;line-height:1.1}
+.roll{display:inline-block;height:1.1em;overflow:hidden}
+.roll span{display:block;transition:transform .9s}
+#year.go .roll span{transform:translateY(-100%)}
+
+/* menu */
+.menu{display:flex;gap:clamp(20px,8vw,90px);flex-wrap:wrap;justify-content:center}
+.gift{display:flex;flex-direction:column;align-items:center;gap:12px;transition:transform .25s}
+.gift:hover{transform:translateY(-8px) rotate(-3deg)}
+.gift i{font-style:normal;font-size:5rem;height:100px;display:grid;place-items:center}
+.disc{border-radius:50%;background:repeating-radial-gradient(#111 0 3px,#2a2a2a 4px 5px);position:relative;flex:none}
+.disc::after{content:"♥";position:absolute;inset:33%;border-radius:50%;background:#a3142a;display:grid;place-items:center}
+.gift .disc{width:90px;height:90px}
+
+.back{background:var(--cream);color:var(--ink);padding:8px 24px;border-radius:30px;font-weight:700}
+.paper{background:var(--cream);color:var(--ink);text-align:left;line-height:1.9;white-space:pre-line;padding:28px;border-radius:4px;max-width:520px;box-shadow:0 14px 30px #0006}
+.row{display:flex;gap:32px;flex-wrap:wrap;align-items:center;justify-content:center;width:100%;max-width:1000px}
+
+.photo{width:170px;aspect-ratio:4/3;border:8px solid #fff;background:#c9b79a center/cover;display:grid;place-items:center;color:var(--ink);font-size:.8rem}
+.col{display:flex;flex-direction:column;gap:20px}
+.col .photo:first-child{rotate:-4deg}.col .photo:last-child{rotate:4deg}
+
+#bouquet{font-size:clamp(8rem,35vw,14rem);line-height:1.2;animation:sway 3s ease-in-out infinite alternate}
+
+.player{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px}
+.player .disc{width:180px;height:180px;animation:spin 5s linear infinite}
+@keyframes spin{to{rotate:360deg}}
+#media iframe{width:min(420px,88vw);aspect-ratio:16/9;border:0;border-radius:8px}
+.strip{background:#111;padding:8px;display:flex;flex-direction:column;gap:8px;rotate:12deg}
+.strip .photo{width:100px;border:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="garden" aria-label="Flowers blooming. Tap to skip."></canvas>
-<main>
-<h1>Hi Love, I'm sorry na pls balik kana :'((</h1>
-<p>di pako ka palit flowers pero gi buhat nako ni para e send sa imo. 
-    gi search pa nako na unsaon ang effects para murag mo bloom sa screen pag e click nimo ang flowers :'((
-</p>
-<canvas class="bouquet" id="bouquet" width="640" height="680" role="img" aria-label="A bouquet of flowers"></canvas>
 
-<button class="envelope" id="open" aria-label="Ablihi ang sulat">
-<svg viewBox="0 0 240 160"><rect width="240" height="160" rx="12" fill="#ffd3e6"/><path d="M4 156 96 78M236 156 144 78" stroke="#f39bc4" stroke-width="2" fill="none"/><path d="M3 6 120 100 237 6Q230 0 226 0H14Q8 0 3 6Z" fill="#fff3f8" stroke="#f39bc4" stroke-width="2"/><circle cx="120" cy="96" r="24" fill="#c92f73"/><path d="M120 108c-20-12-16-27-7-27 4 0 6 3 7 5 1-2 3-5 7-5 9 0 13 15-7 27z" fill="#fff"/></svg>
-</button>
-<div class="letter" id="letter" hidden>
-<p>Hi love,</p>
-<p>I miss you so much, love. Balik kana, please. Gi-effortan nako ni'g buhat para sa imo.
-     I know dili pa kaayo sya nindot, and I really hope ma appreciate nimo. I know things aren't okay between us right now, but I still want us. I'm sorry for everything, love. I miss you, and I just want to be with you again. 
-    Mag hulat ko bisag di naka, bisag ni ingon kag di naka mo balik mag huwat japon ko :'((</p>
-<p>~ balik kana love :'(( </p>
+<section class="page on" id="cover">
+  <h1 id="greet"></h1>
+  <button id="year" aria-label="Open your surprise">202<span class="roll"><span>6</span><span>7</span></span></button>
+  <p class="hand" style="font-size:1.6rem">Tap the number to open!</p>
+</section>
 
-</div>
-<h2>Kita 🤍</h2>
-<div class="pics">
-<figure><img onerror="this.parentNode.hidden=true" src="pic1.jpg" alt="Picture namo 1"><figcaption>us 🤍</figcaption></figure>
-<figure><img onerror="this.parentNode.hidden=true" src="pic2.jpg" alt="Picture namo 2"><figcaption>us 🤍</figcaption></figure>
-<figure><img onerror="this.parentNode.hidden=true" src="pic3.jpg" alt="Picture namo 3"><figcaption>us 🤍</figcaption></figure>
-<figure><img onerror="this.parentNode.hidden=true" src="pic4.jpg" alt="Picture namo 4"><figcaption>us 🤍</figcaption></figure>
-</div>
-</main>
+<section class="page" id="menu">
+  <h2>For you</h2>
+  <div class="menu">
+    <button class="gift" data-go="letter"><i>💌</i>Letter</button>
+    <button class="gift" data-go="flower"><i>💐</i>Flower</button>
+    <button class="gift" data-go="song"><i class="disc"></i>A song for you</button>
+  </div>
+</section>
+
+<section class="page" id="letter">
+  <div class="row">
+    <div class="paper" id="letterText"></div>
+    <div class="col"><div class="photo"></div><div class="photo"></div></div>
+  </div>
+  <button class="back" data-go="menu">Back</button>
+</section>
+
+<section class="page" id="flower">
+  <div class="row">
+    <div><div id="bouquet">💐</div><h2>Flowers for you</h2></div>
+    <div class="paper" id="flowerText" style="max-width:360px"></div>
+  </div>
+  <button class="back" data-go="menu">Back</button>
+</section>
+
+<section class="page" id="song">
+  <h2>A song dedicated to you</h2>
+  <div class="row">
+    <div class="col" style="align-items:center">
+      <div class="player"><div class="disc"></div><div id="media"></div></div>
+      <div class="paper" id="songText"></div>
+    </div>
+    <div class="strip"><div class="photo"></div><div class="photo"></div><div class="photo"></div></div>
+  </div>
+  <button class="back" data-go="menu">Back</button>
+</section>
+
 <script>
-const $=id=>document.getElementById(id);
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-function petal(c,len,w,col,tip){const g=c.createLinearGradient(0,0,0,-len);g.addColorStop(0,col);g.addColorStop(1,tip);c.fillStyle=g;c.strokeStyle='#7a3b4a22';c.lineWidth=1;
-c.beginPath();c.moveTo(0,0);c.bezierCurveTo(-w,-len*.35,-w*.9,-len*1.05,0,-len*.95);c.bezierCurveTo(w*.9,-len*1.05,w,-len*.35,0,0);c.fill();c.stroke()}
-function ring(c,n,len,w,col,tip,off){for(let i=0;i<n;i++){c.save();c.rotate(off+i*2*Math.PI/n+(rnd()-.5)*.15);petal(c,len*(.92+rnd()*.14),w,col,tip);c.restore()}}
-function sprite(kind,col,tip){const v=document.createElement('canvas');v.width=v.height=220;const c=v.getContext('2d');c.translate(110,110);c.shadowColor='#4a203033';c.shadowBlur=5;
-if(kind==='rose'){for(let k=0;k<6;k++)ring(c,6,100-k*15,62-k*8,col,tip,k*.55)}
-else if(kind==='daisy'){ring(c,18,100,15,'#efe6da',tip,0);ring(c,14,82,14,'#efe6da',tip,.2)}
-else{ring(c,5,100,70,col,tip,0);ring(c,5,52,30,col,tip,.6)}
-if(kind!=='rose'){c.fillStyle='#e9a83a';c.beginPath();c.arc(0,0,20,0,7);c.fill();c.fillStyle='#8a5a1c';for(let i=0;i<30;i++){const a=rnd()*7,d=rnd()*18;c.fillRect(Math.cos(a)*d,Math.sin(a)*d,3,3)}}
-return v}
-const F=[['rose','#d9607c','#ffc2cc'],['rose','#e58a63','#ffd9bd'],['daisy','#fff','#fff'],['open','#f2a0b4','#ffe3e8'],['open','#8f8fd6','#d9d6ff'],['rose','#c9798f','#f6d0d8'],['open','#f2c14e','#fff0b8']].map(a=>sprite(...a));
-function put(c,img,x,y,size,rot){c.save();c.translate(x,y);c.rotate(rot);c.drawImage(img,-size/2,-size/2,size,size);c.restore()}
-function bouquet(){const v=$('bouquet'),c=v.getContext('2d');c.clearRect(0,0,640,680);
-const heads=[[320,110,0],[220,150,3],[420,150,1],[145,235,2],[495,235,4],[270,235,1],[375,230,0],[320,320,3],[205,320,5],[435,320,0],[320,200,6]];
-c.strokeStyle='#6f9a70';c.lineWidth=8;heads.forEach(([x,y])=>{c.beginPath();c.moveTo(320,560);c.quadraticCurveTo((x+320)/2,440,x,y);c.stroke()});
-[[120,320,-1],[520,320,1],[170,400,-.8],[470,400,.8],[180,160,-.5],[460,160,.5]].forEach(([x,y,a])=>{c.save();c.translate(x,y);c.rotate(a);c.translate(0,55);petal(c,120,42,'#557d5c','#9cc29a');c.restore()});
-heads.forEach(([x,y,i],n)=>put(c,F[i],x,y,150,n*.7));
-c.fillStyle='#d9b48f';c.beginPath();c.moveTo(130,350);c.lineTo(345,655);c.lineTo(300,655);c.closePath();c.fill();
-c.fillStyle='#ecd0b0';c.beginPath();c.moveTo(130,350);c.quadraticCurveTo(320,450,510,350);c.lineTo(345,655);c.lineTo(295,655);c.closePath();c.fill();
-c.strokeStyle='#c2456e';c.lineWidth=14;c.lineCap='round';c.beginPath();c.moveTo(320,520);c.bezierCurveTo(220,460,230,570,320,525);c.bezierCurveTo(410,570,420,460,320,520);c.lineTo(285,610);c.moveTo(320,520);c.lineTo(358,610);c.stroke()}
-let run=0;
-function garden(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-const v=$('garden'),c=v.getContext('2d'),id=++run,W=innerWidth,H=innerHeight;v.width=W;v.height=H;v.classList.remove('gone');v.hidden=false;
-const size=Math.max(80,Math.min(W,H)*.22),list=[],max=Math.hypot(W,H)/2;
-for(let y=0;y<H+size/2;y+=size*.48)for(let x=0;x<W+size/2;x+=size*.48){const px=x+(rnd()-.5)*size*.3,py=y+(rnd()-.5)*size*.3;
-list.push({x:px,y:py,s:size*(.75+rnd()*.5),r:rnd()*6,i:Math.floor(rnd()*F.length),t:Math.hypot(px-W/2,py-H/2)/max*2200+rnd()*250})}
-list.sort(()=>rnd()-.5);let start;
-function frame(now){if(id!==run)return;start=start||now;const t=now-start;c.clearRect(0,0,W,H);
-for(const f of list){let k=(t-f.t)/800;if(k<=0)continue;k=Math.min(k,1);const e=1+2.7*(k-1)**3+1.7*(k-1)**2;put(c,F[f.i],f.x,f.y,f.s*e,f.r+(1-k)*-1.5)}
-if(t<3900)requestAnimationFrame(frame);else v.classList.add('gone')}
-requestAnimationFrame(frame);
-v.onclick=()=>{run++;v.classList.add('gone')}}
-for(let i=0;i<16;i++){const p=document.createElement('span');p.className='drift';p.setAttribute('aria-hidden','true');p.style.left=Math.random()*96+'vw';p.style.animationDuration=9+Math.random()*9+'s';p.style.animationDelay=-Math.random()*15+'s';document.body.appendChild(p)}
-bouquet();garden();$('bouquet').onclick=garden;
-$('open').onclick=()=>{$('open').hidden=true;$('letter').hidden=false};
-</script></body>
+// ===== EDIT THIS PART =====
+const CONFIG = {
+  greeting: "Happy New Year, love!",
+  letter: `Happy New Year, love! ❤️
+
+Thank you for every day you stayed, listened and made me laugh. This year was better because you were in it.
+
+Even when we're apart, you're the first person I want to tell things to.
+
+I wish you good health, happiness and a gentle year. I can't wait to spend it with you.
+
+I love you, and I'll keep choosing you.`,
+  flower: `Flowers for you, my love 🌷
+
+A little reminder that you are loved and appreciated. These ones will never wilt.`,
+  song: `Wherever this year takes us, I hope the road always leads me back to you. 🤍`,
+  youtubeId: "",   // the part after "v=" in the YouTube link
+  mp3: "",         // or a file beside this page, e.g. "song.mp3"
+  // Put your pictures beside this file, using these names:
+  photos: ["photo1.jpg","photo2.jpg","photo3.jpg","photo4.jpg","photo5.jpg"]
+};
+// ==========================
+
+const $ = id => document.getElementById(id);
+$("greet").textContent = CONFIG.greeting;
+$("letterText").textContent = CONFIG.letter;
+$("flowerText").textContent = CONFIG.flower;
+$("songText").textContent = CONFIG.song;
+
+document.querySelectorAll(".photo").forEach((box, i) => {
+  const src = CONFIG.photos[i];
+  box.textContent = src;
+  const img = new Image();
+  img.onload = () => { box.style.backgroundImage = `url("${src}")`; box.textContent = ""; };
+  img.src = src;
+});
+
+function show(id) {
+  document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === id));
+  scrollTo(0, 0);
+  // the player is created on the song page and removed on leaving, so music stops
+  const media = $("media");
+  media.innerHTML = "";
+  if (id !== "song") return;
+  if (CONFIG.mp3) media.innerHTML = `<audio controls autoplay src="${CONFIG.mp3}"></audio>`;
+  else if (CONFIG.youtubeId) media.innerHTML = `<iframe src="https://www.youtube.com/embed/${CONFIG.youtubeId}?autoplay=1" allow="autoplay; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" title="Our song"></iframe>`;
+  else media.textContent = "Add your song in the CONFIG section";
+}
+
+$("year").onclick = () => { $("year").classList.add("go"); setTimeout(() => show("menu"), 1400); };
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => show(b.dataset.go));
+
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement("div");
+  s.className = "spark";
+  s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s`;
+  document.body.append(s);
+}
+[[3,110],[9,60],[15,85],[84,75],[91,120],[97,55]].forEach(([x,h]) => {
+  const d = document.createElement("div");
+  d.className = "drop";
+  d.style.cssText = `left:${x}%;height:${h}px`;
+  document.body.append(d);
+});
+</script>
+</body>
 </html>
